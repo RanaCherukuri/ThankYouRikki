@@ -306,11 +306,24 @@
 				max-width: 960px;
 				margin: 0 auto;
 			}
-			.gallery-grid {
-				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-				gap: 1.5rem;
+			.video-embed {
+				position: relative;
+				width: 100%;
+				aspect-ratio: 16/9;
 				margin-top: 3rem;
+				border-radius: 4px;
+				overflow: hidden;
+				box-shadow:
+					0 4px 20px rgba(180, 100, 74, 0.1),
+					0 20px 60px rgba(180, 100, 74, 0.12);
+				border: 1px solid var(--soft-gold);
+			}
+			.video-embed iframe {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				border: 0;
 			}
 
 			/* ── VIDEO CARD ── */
@@ -385,14 +398,6 @@
 				font-weight: 600;
 				color: var(--terracotta);
 				margin-bottom: 0.3rem;
-			}
-			.coworker-role {
-				font-family: "Jost", sans-serif;
-				font-weight: 200;
-				font-size: 0.72rem;
-				letter-spacing: 0.12em;
-				text-transform: uppercase;
-				color: var(--text-light);
 			}
 
 			/* ── FOOTER ── */
@@ -499,10 +504,10 @@
 
 		<!-- ── HERO ── -->
 		<div class="hero">
-			<p class="hero-eyebrow">A Hallmark Farewell</p>
-			<h1 class="hero-title">Goodbye,<br /><em>Rikki</em></h1>
+			<p class="hero-eyebrow">Our Hallmark Farewell</p>
+			<h1 class="hero-title">Thank you,<br /><em>Rikki</em></h1>
 			<p class="hero-sub">
-				Wishing you every beautiful thing as you begin your New York adventure
+				Wishing you every beautiful thing as you begin your New York adventure!
 			</p>
 			<div class="hero-divider">
 				<span></span>
@@ -516,6 +521,21 @@
 		<section class="letter-section fade-in">
 			<p class="section-label">From the heart</p>
 			<h2 class="section-title">A letter<br /><em>for you</em></h2>
+			<p
+				style="
+					font-family: &quot;Cormorant Garamond&quot;, serif;
+					font-style: italic;
+					font-size: 1.15rem;
+					color: var(--text-mid);
+					max-width: 520px;
+					line-height: 1.8;
+					margin-bottom: 2.5rem;
+				"
+			>
+				I know you wanted the letter I wrote about you, so here's a
+				slightly longer version of it &mdash; one that will never get lost,
+				and that you can always find.
+			</p>
 			<div class="letter-card">
 				<p class="letter-greeting">Dear Rikki,</p>
 				<div class="letter-body">
@@ -570,11 +590,19 @@
 						line-height: 1.7;
 					"
 				>
-					Everyone left a little piece of their heart here. Click any card to
-					load a video message.
+					Everyone left a little piece of their heart here — all put
+					together into one video, just for you.
 				</p>
 
-				<div class="gallery-grid" id="gallery"></div>
+				<div class="video-embed">
+					<iframe
+						src="https://www.youtube.com/embed/49agTq-a3bA?si=cM1icACjI-GyfeBJ"
+						title="Video messages for Rikki"
+						frameborder="0"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						allowfullscreen
+					></iframe>
+				</div>
 			</div>
 		</div>
 
@@ -590,76 +618,6 @@
 		</footer>
 
 		<script>
-			// ─────────────────────────────────────────────
-			//  COWORKER LIST — edit names & roles here.
-			//  To attach a video file, change videoSrc from ""
-			//  to a relative path, e.g. "videos/sarah.mp4"
-			// ─────────────────────────────────────────────
-			const coworkers = [
-				{ name: "Coworker 1", role: "Team Member", videoSrc: "DROPBOX_LINK_1" },
-				{ name: "Coworker 2", role: "Team Member", videoSrc: "DROPBOX_LINK_2" },
-				{ name: "Coworker 3", role: "Team Member", videoSrc: "DROPBOX_LINK_3" },
-				{ name: "Coworker 4", role: "Team Member", videoSrc: "DROPBOX_LINK_4" },
-				{ name: "Coworker 5", role: "Team Member", videoSrc: "DROPBOX_LINK_5" },
-				{ name: "Coworker 6", role: "Team Member", videoSrc: "DROPBOX_LINK_6" },
-				{ name: "Coworker 7", role: "Team Member", videoSrc: "DROPBOX_LINK_7" },
-				{ name: "Coworker 8", role: "Team Member", videoSrc: "DROPBOX_LINK_8" },
-				{ name: "Coworker 9", role: "Team Member", videoSrc: "DROPBOX_LINK_9" },
-				{
-					name: "Coworker 10",
-					role: "Team Member",
-					videoSrc: "DROPBOX_LINK_10",
-				},
-				{
-					name: "Coworker 11",
-					role: "Team Member",
-					videoSrc: "DROPBOX_LINK_11",
-				},
-				{
-					name: "Coworker 12",
-					role: "Team Member",
-					videoSrc: "DROPBOX_LINK_12",
-				},
-				{
-					name: "Coworker 13",
-					role: "Team Member",
-					videoSrc: "DROPBOX_LINK_13",
-				},
-				{
-					name: "Coworker 14",
-					role: "Team Member",
-					videoSrc: "DROPBOX_LINK_14",
-				},
-				{
-					name: "Coworker 15",
-					role: "Team Member",
-					videoSrc: "DROPBOX_LINK_15",
-				},
-				{
-					name: "Coworker 16",
-					role: "Team Member",
-					videoSrc: "DROPBOX_LINK_16",
-				},
-			];
-
-			// ─────────────────────────────────────────────
-			//  Card builder
-			// ─────────────────────────────────────────────
-			const gallery = document.getElementById("gallery");
-
-			coworkers.forEach((person) => {
-				const card = document.createElement("div");
-				card.className = "video-slot";
-				card.innerHTML = `
-    <video class="video-preview" style="display:block" src="${person.videoSrc}" controls></video>
-    <div class="video-caption-area">
-      <p class="coworker-name">${person.name}</p>
-      <p class="coworker-role">${person.role}</p>
-    </div>
-  `;
-				gallery.appendChild(card);
-			});
-
 			// ─────────────────────────────────────────────
 			//  Scroll fade-in
 			// ─────────────────────────────────────────────
